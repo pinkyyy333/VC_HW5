@@ -1,21 +1,20 @@
 # HyTIP 期末專題｜給組員的結果與重現包
 
-本包可直接用來看結果、做簡報，也可在有 NVIDIA GPU 的 Linux 工作站重跑。正式測試已完成三支影片各四個 HyTIP 點，以及 HM-18.0、VTM-24.0 各三個 QP37 點。三支影片的正式 HyTIP QP 均為 0、16、32、63。
+**實驗、圖表與數據都已完成。** 做簡報或寫報告可以直接取用下列檔案。重跑的環境與指令放在後半部。
 
-## 先看這些檔案
+## 做報告從這裡開始
 
-| 用途 | 路徑 |
+| 簡報放哪裡 | 可直接取用 |
 | --- | --- |
-| 36 個正式 RD 點，適合放簡報 Part III | `results/report/results.csv` |
-| 六筆 BD-rate、PSNR 重疊範圍與覆蓋率 | `results/report/bd_rate.csv` |
-| 三張 RD 曲線 | `results/report/TestSeq1_RD.png`、`TestSeq2_RD.png`、`TestSeq3_RD.png` |
-| 結果討論與計時 | `results/report/analysis.md`、`results/report/timing.csv` |
-| 12 幀／32 幀試測與選點 | `results/pilot12_rd.csv`、`results/pilot32_rd.csv`、`results/selection.json` |
-| HyTIP 正式原始日誌、bitstream、逐幀報表和測量 JSON | `results/full120/` |
-| QP37 原始日誌、bitstream、結果校驗值 | `bundle/results/baselines/` |
-| 作業要求及實驗沿革 | `FinalProject.pdf`、`PROGRESS.md` |
+| Part I 論文介紹 | [HyTIP 論文](https://arxiv.org/abs/2508.02072) · [官方程式](https://github.com/NYCU-MAPL/HyTIP) |
+| Part II 實驗設定 | 下方的「設定摘要」，以及 [作業要求](FinalProject.pdf) |
+| Part II 結果圖 | [TestSeq1（複雜場景）](results/report/TestSeq1_RD.png) · [TestSeq2（快速運動）](results/report/TestSeq2_RD.png) · [TestSeq3（一般場景）](results/report/TestSeq3_RD.png) |
+| Part II 結果表和討論 | 下方的 BD-rate 表 · [實驗分析](results/report/analysis.md) · [編解碼時間與顯存](results/report/timing.csv) |
+| Part III 原始數據（不用口頭報告） | [36 個正式 RD 點](results/report/results.csv) · [六筆 BD-rate 與共同 PSNR 區間](results/report/bd_rate.csv) |
 
-`results/report/results.csv` 中的 `artifact` 欄指向組內資料夾或 log，可從包根目錄開啟。各組的 `original_commands.txt` 保留當時使用的指令和原機路徑，若在另一台機器重跑，使用下面的流程。正式實驗用 120 幀；短片 pilot 只用來選點。
+**設定摘要。** 三支影片均為 1280×720、8-bit YUV420，每支 120 幀，幀率依序 50、50、60 fps。HyTIP 每支測 QP 0、16、32、63，共 12 組，碼率取實際 bitstream，畫質以解碼結果的 Y-PSNR 衡量。HEVC／VVC 沿用助教的 HM-18.0／VTM-24.0 LDB 設定，QP22、27、32 用助教數據，QP37 是本組補跑的六組。
+
+**可放進簡報的 BD-rate 表。** 正值代表在共同 Y-PSNR 區間內，HyTIP 平均需要更多碼率。
 
 | 影片 | HyTIP 相對 HEVC | HyTIP 相對 VVC |
 | --- | ---: | ---: |
@@ -23,7 +22,17 @@
 | TestSeq2 | +6.43% | +26.63% |
 | TestSeq3 | +12.62% | +58.99% |
 
-正 BD-rate 代表在共同 Y-PSNR 範圍內，HyTIP 平均需要較多碼率。TestSeq1 的 HyTIP 最低實測碼率為 1,837.48 kbps，RD 圖從該點起畫。
+**上台可以這樣講。** 先用一張設定頁交代資料和基準，接著依序看三張 RD 圖，再用上表收尾。
+
+- **怎麼看圖。** 橫軸是對數刻度的 bitrate（kbps），縱軸是 Y-PSNR（dB）。同一個 Y-PSNR 下，越靠左表示需要的碼率越低。
+- **哪支差異最大。** TestSeq1 差距最大，TestSeq2 最接近基準。TestSeq1 的 HyTIP 最低實測點是 QP 0、1,837.48 kbps、33.25 dB，低於 1,000 kbps 的區域沒有 HyTIP 實測點。它和兩種基準仍有 33.25–36.98 dB 的共同區間可比較。
+- **怎麼和論文對照。** 本作業用 Y-PSNR、HM-18.0 和 VTM-24.0，論文主要用 RGB 指標比較 VTM-17.0。這次 HyTIP 每支片有四個 I-frame，基準 LDB 只有首幀是 I-frame。把這些列為實驗設定差異，避免把差距歸因到單一因素。
+
+### 想核對數字時
+
+- [12 幀試測](results/pilot12_rd.csv)、[32 幀試測](results/pilot32_rd.csv) 和 [選點理由](results/selection.json) 說明四個 QP 怎麼選。
+- [HyTIP 正式紀錄](results/full120/) 和 [HM／VTM QP37 紀錄](bundle/results/baselines/) 有原始 log 與 bitstream。正式 CSV 的 `artifact` 欄指向對應紀錄。
+- [完整進度紀錄](PROGRESS.md) 有驗證過程與實驗沿革。
 
 ## 重新產出圖表
 
