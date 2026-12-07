@@ -1,0 +1,11 @@
+cannot import motion compensation in cuda, fallback to pytorch grid_sample.
+  0%|          | 0/4 [00:00<?, ?it/s]/home/pinkyyy333/videocompressfinal/.conda-env/lib/python3.10/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+ 25%|██▌       | 1/4 [00:16<00:49, 16.39s/it] 50%|█████     | 2/4 [00:32<00:31, 15.97s/it] 75%|███████▌  | 3/4 [00:47<00:15, 15.82s/it]100%|██████████| 4/4 [00:59<00:00, 14.11s/it]100%|██████████| 4/4 [00:59<00:00, 14.80s/it]
+[32m261206 17:37:04[0m | [1mINFO [0m | [33mHyTIP.py:1527[0m | [1m
+   Sequence_Name         PSNR        Rate     Mo_Rate     MC-PSNR Warped-PSNR    Mo_Ratio   Res_Ratio    rate_bin
+        TestSeq1      31.2596      0.0600      0.0020     27.0421     27.3965      0.1325      0.8675      0.0595
+================================================
+              TA      31.2596      0.0600      0.0020     27.0421     27.3965      0.1325      0.8675      0.0595
+[0m
+{"gpu": "NVIDIA RTX A6000", "torch": "2.1.2+cu121", "torch_cuda": "12.1", "wall_seconds": 62.28872144315392, "peak_allocated_mib": 4213.203125, "peak_reserved_mib": 5498.0}

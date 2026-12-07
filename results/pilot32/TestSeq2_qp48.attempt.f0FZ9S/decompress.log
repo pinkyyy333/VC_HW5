@@ -1,0 +1,9 @@
+cannot import motion compensation in cuda, fallback to pytorch grid_sample.
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:16<00:00, 16.29s/it]100%|██████████| 1/1 [00:16<00:00, 16.29s/it]
+[32m261206 17:29:14[0m | [1mINFO [0m | [33mHyTIP.py:1527[0m | [1m
+   Sequence_Name         PSNR        Rate     Mo_Rate     MC-PSNR Warped-PSNR    Mo_Ratio   Res_Ratio    rate_bin
+        TestSeq2      30.5836      0.5142      0.0054     16.7182     23.7499      0.0111      0.9889      0.5142
+================================================
+              TA      30.5836      0.5142      0.0054     16.7182     23.7499      0.0111      0.9889      0.5142
+[0m
+{"gpu": "NVIDIA RTX A6000", "torch": "2.1.2+cu121", "torch_cuda": "12.1", "wall_seconds": 19.309280067682266, "peak_allocated_mib": 4209.39501953125, "peak_reserved_mib": 5336.0}

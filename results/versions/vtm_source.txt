@@ -1,0 +1,2 @@
+https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM
+ca331de230f27e0489df9d2fa6c006e2dcd2ed89

@@ -1,0 +1,27 @@
+# Local environments, Python caches and native builds
+.conda-env/
+.conda-pkgs/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+/overnight/build/
+
+# Model weights, large source assets and derived frames
+*.pth
+*.pth.tar
+*.ckpt
+*.yuv
+/FinalProject.zip
+/HyTIP_remote_bundle.zip
+/bundle/dataset/
+/bundle/results/*
+!/bundle/results/baselines/
+/results/regenerated/
+
+# Logs from local jobs and workstation configuration
+/logs/*.log
+/logs/*.tmux
+.env
+.env.*
